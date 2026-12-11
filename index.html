@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>China Restaurant · Sichuan &amp; Shanghai Cuisine · iTowers, Gaborone CBD</title>
+<meta name="description" content="Authentic Sichuan and Shanghai cuisine in Gaborone CBD for over 25 years. 220 seats, 7 private rooms, karaoke, cocktail bar and conference hall at iTowers South.">
+<meta name="theme-color" content="#3d0d08">
+<meta name="robots" content="noindex, nofollow"><!-- concept demo: remove at launch -->
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/room-lilies.webp">
+<style>
+:root{
+  --red:#721d13; --red-2:#9b2a1c; --deep:#2a0905; --deep-2:#3d0d08;
+  --gold:#d9a441; --gold-2:#efc874; --gold-soft:#f3dfb3;
+  --cream:#f8f2e8; --paper:#fffcf7; --ink:#1d120c; --muted:#77675c; --line:rgba(29,18,12,.1);
+  --porcelain:#2a5ba8;
+  --r:28px; --r-sm:16px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.025em}
+em{font-style:italic}
+.wrap{width:min(1240px,100% - var(--pad)*2);margin-inline:auto}
+::selection{background:var(--gold);color:var(--deep)}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.label{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--red-2)}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,164,65,.2)}
+.on-dark .label{color:var(--gold-2)}
+.h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-top:18px}
+.h2 em{color:var(--red-2)}
+.on-dark .h2 em{color:var(--gold)}
+.sub{color:var(--muted);font-size:1.08rem;max-width:520px;margin-top:20px}
+.on-dark .sub{color:rgba(255,255,255,.62)}
+section{padding:clamp(88px,12vw,160px) 0;position:relative}
+.on-dark{background:var(--deep);color:#fff}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 10px 0 26px;border-radius:999px;font-weight:600;font-size:.95rem;overflow:hidden;isolation:isolate;transition:color .4s var(--ease)}
+.btn .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.btn .ic svg{width:16px;height:16px}
+.btn:hover .ic{transform:rotate(-45deg)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold .ic{background:var(--deep);color:var(--gold)}
+.btn-gold::before{background:var(--gold-2)}
+.btn-line{border:1px solid rgba(255,255,255,.22);color:#fff;padding:0 26px}
+.btn-line::before{background:#fff}
+.btn-line:hover{color:var(--deep)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-dark .ic{background:var(--gold);color:var(--deep)}
+.btn-dark::before{background:var(--red)}
+.btn-ghost-dark{border:1px solid var(--line);padding:0 26px}
+.btn-ghost-dark::before{background:var(--deep)}
+.btn-ghost-dark:hover{color:#fff}
+
+/* nav pill */
+.nav{position:fixed;top:16px;left:50%;z-index:60;transform:translateX(-50%);width:min(1240px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 10px;border-radius:999px;transition:background .5s var(--ease),box-shadow .5s,transform .6s var(--ease)}
+.nav.solid{background:rgba(42,9,5,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 40px -10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.nav.hide{transform:translate(-50%,-140%)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;padding-right:8px}
+.mark{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;font-size:1.15rem;font-weight:700}
+.brand b{font-family:Fraunces,serif;font-weight:600;font-size:1.06rem;line-height:1;display:block}
+.brand small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+.links{display:flex;align-items:center;gap:4px}
+.links a{color:rgba(255,255,255,.8);font-size:.9rem;font-weight:500;padding:10px 16px;border-radius:999px;transition:background .3s,color .3s}
+.links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav .cta{height:46px;padding:0 6px 0 20px;font-size:.88rem}
+.nav .cta .ic{width:34px;height:34px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--gold);position:relative}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:var(--deep);border-radius:2px;transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger span:first-child{top:19px}.burger span:last-child{top:26px}
+.menu-open .burger span:first-child{top:22px;transform:rotate(45deg)}
+.menu-open .burger span:last-child{top:22px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:55;background:var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .8s var(--ease);visibility:hidden}
+.menu-open .sheet{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible}
+.sheet a.big{font-family:Fraunces,serif;font-size:clamp(2.6rem,12vw,4rem);line-height:1.15;display:block;transform:translateY(40px);opacity:0;transition:transform .8s var(--ease),opacity .8s}
+.menu-open .sheet a.big{transform:none;opacity:1}
+.sheet a.big:nth-child(2){transition-delay:.05s}.sheet a.big:nth-child(3){transition-delay:.1s}.sheet a.big:nth-child(4){transition-delay:.15s}
+.sheet .foot{margin-top:40px;display:flex;justify-content:space-between;align-items:flex-end;color:rgba(255,255,255,.6);font-size:.9rem}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:140px 0 0;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(217,164,65,.16),transparent 60%);transition:background .2s}
+.hero-top{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero h1{font-size:clamp(3.4rem,10.5vw,9.6rem);line-height:.92;letter-spacing:-.045em}
+.hero h1 em{color:var(--gold);font-weight:400}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.loaded .hero h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.1s}
+.hero-side{max-width:340px;padding-bottom:12px}
+.hero-side p{color:rgba(255,255,255,.7);font-size:1.05rem;margin-bottom:28px}
+.fade{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s}
+.loaded .fade{opacity:1;transform:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-media{position:relative;margin-top:56px;flex:1;min-height:340px}
+.hero-img{position:absolute;inset:0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;clip-path:inset(18% 14% 0 14% round var(--r));transition:clip-path 1.6s var(--ease) .25s}
+.loaded .hero-img{clip-path:inset(0 0 0 0 round var(--r) var(--r) 0 0)}
+.hero-img .par{position:absolute;left:0;right:0;top:-15%;height:130%;will-change:transform}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2s var(--ease) .25s;will-change:transform}
+.loaded .hero-img img{transform:scale(1)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,9,5,.2),rgba(42,9,5,0) 40%,rgba(42,9,5,.55))}
+.chip{position:absolute;left:24px;bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(42,9,5,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:.85rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa0a6}
+.dot.open{background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.badge{position:absolute;right:clamp(16px,4vw,48px);top:-64px;z-index:3;width:128px;height:128px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;transition:transform .6s var(--ease)}
+.badge:hover{transform:scale(1.06)}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge .ctr{font-size:1.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ticker */
+.ticker{background:var(--deep);border-top:1px solid rgba(255,255,255,.08);overflow:hidden;padding:22px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker span{font-family:Fraunces,serif;font-size:clamp(1.6rem,3.4vw,2.6rem);color:transparent;-webkit-text-stroke:1px rgba(243,223,179,.5);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.ticker span::after{content:"✦";-webkit-text-stroke:0;color:var(--gold);font-size:.6em}
+.ticker span:nth-child(odd){color:var(--gold-soft);-webkit-text-stroke:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* statement */
+.statement p.big{font-family:Fraunces,serif;font-size:clamp(1.8rem,4.2vw,3.5rem);line-height:1.18;letter-spacing:-.02em;max-width:1100px}
+.statement .w{opacity:.14;transition:opacity .3s}
+.statement .w.lit{opacity:1}
+.statement .w.acc{color:var(--red-2);font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.stat{padding:28px 24px 0 0}
+.stat b{font-family:Fraunces,serif;font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;display:flex;align-items:flex-start;color:var(--red)}
+.stat b sup{font-size:.4em;margin-top:.4em;color:var(--gold)}
+.stat>span{display:block;color:var(--muted);font-size:.92rem;margin-top:10px}
+
+/* bento dishes */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(260px,1fr));gap:16px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;isolation:isolate;min-height:260px}
+.tile:first-child{grid-row:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(29,8,4,.88))}
+.tile:hover img{transform:scale(1.06)}
+.tile .cap{position:absolute;inset:auto 28px 26px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.tile h3{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.tile p{color:rgba(255,255,255,.72);font-size:.95rem;max-width:340px;margin-top:8px}
+.pill{position:absolute;top:22px;left:22px;padding:7px 14px;border-radius:999px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.pill.hot{background:rgba(155,42,28,.75)}
+.arrow{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;transform:scale(.6) rotate(-45deg);opacity:0;transition:.6s var(--ease)}
+.arrow svg{width:18px;height:18px}
+.tile:hover .arrow{transform:none;opacity:1}
+
+/* menu */
+.menu{background:var(--paper)}
+.menu-grid{display:grid;grid-template-columns:1fr 420px;gap:clamp(32px,6vw,88px);align-items:start}
+.menu-grid>*{min-width:0}
+.seg{position:relative;display:inline-flex;flex-wrap:nowrap;gap:2px;padding:5px;border-radius:999px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);margin:40px 0 24px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg .ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--deep);transition:transform .55s var(--ease),width .55s var(--ease);z-index:0}
+.seg button{position:relative;z-index:1;flex:none;padding:11px 20px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);transition:color .4s}
+.seg button[aria-selected=true]{color:#fff}
+.items{min-height:330px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px);animation:in .7s var(--ease) forwards}
+.item h4{font-family:Fraunces,serif;font-weight:400;font-size:1.4rem;letter-spacing:-.01em;transition:color .3s}
+.item:hover h4{color:var(--red-2)}
+.item p{grid-column:1;color:var(--muted);font-size:.9rem}
+.item .pr{grid-row:1;grid-column:2;font-family:Fraunces,serif;font-size:1.3rem;color:var(--red)}
+@keyframes in{to{opacity:1;transform:none}}
+.menu-photo{position:sticky;top:110px;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--deep)}
+.menu-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.menu-photo img.on{opacity:1;transform:none}
+.menu-photo .cap{position:absolute;left:20px;right:20px;bottom:20px;padding:16px 18px;border-radius:var(--r-sm);background:rgba(42,9,5,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:.88rem;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.menu-photo .cap a{color:var(--gold);font-weight:600;white-space:nowrap}
+
+/* spaces - horizontal */
+.spaces{padding-bottom:0}
+.h-outer{position:relative}
+.h-sticky{overflow:hidden}
+.h-track{display:flex;gap:18px;padding:0 var(--pad) clamp(88px,12vw,160px);will-change:transform}
+.room{flex:none;width:min(440px,80vw);aspect-ratio:4/5;position:relative;border-radius:var(--r);overflow:hidden;color:#fff;isolation:isolate}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.room:hover img{transform:scale(1.05)}
+.room::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(29,8,4,.9))}
+.room .n{position:absolute;top:22px;right:24px;font-family:Fraunces,serif;font-size:1rem;opacity:.7}
+.room .cap{position:absolute;left:28px;right:28px;bottom:26px}
+.room h3{font-size:2rem}
+.room p{color:rgba(255,255,255,.72);margin-top:8px;font-size:.95rem}
+.room.intro{background:var(--gold);color:var(--deep);display:flex;flex-direction:column;justify-content:space-between;padding:32px}
+.room.intro::after{display:none}
+.room.intro h3{font-size:clamp(2rem,3vw,2.6rem)}
+.room.intro p{color:rgba(42,9,5,.7)}
+.is-h .h-track{padding-top:40px;padding-bottom:0}
+.is-h .room{height:min(64vh,560px);width:auto;aspect-ratio:4/5}
+.progress{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(44px,6vw,80px);height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+/* moments */
+.moments{overflow:hidden}
+.rows{display:grid;gap:16px;margin-top:56px}
+.row{display:flex;gap:16px;width:max-content;animation:tick 60s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:70s}
+.row img{width:clamp(200px,22vw,300px);aspect-ratio:1;object-fit:cover;border-radius:var(--r-sm)}
+.rows:hover .row{animation-play-state:paused}
+
+/* team */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.stack{position:relative;aspect-ratio:1/1.05}
+.stack img{position:absolute;border-radius:var(--r);object-fit:cover;box-shadow:0 30px 60px -30px rgba(42,9,5,.5)}
+.stack .a{width:68%;aspect-ratio:1;left:0;top:0}
+.stack .b{width:52%;aspect-ratio:1;right:0;bottom:0;border:8px solid var(--cream)}
+.ticks{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.ticks li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:500}
+.ticks li span{color:var(--muted);font-weight:400;font-family:Fraunces,serif;font-style:italic}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:56px}
+.info{border-radius:var(--r);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:clamp(24px,4vw,44px);display:grid;gap:0}
+.info .r{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.info .r:last-of-type{border-bottom:0}
+.info dt{color:rgba(255,255,255,.5);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.info dd{font-size:1.05rem}
+.info dd a:hover{color:var(--gold)}
+.info .cta-row{margin-top:24px}
+.map{border-radius:var(--r);overflow:hidden;min-height:420px;background:#1a0503}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+.big-cta{display:block;margin-top:clamp(80px,12vw,150px);text-align:center;font-family:Fraunces,serif;font-size:clamp(3rem,11vw,10rem);line-height:.95;letter-spacing:-.045em;transition:color .5s}
+.big-cta em{color:var(--gold)}
+.big-cta:hover{color:var(--gold-soft)}
+.big-cta small{display:block;font:500 .9rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:24px}
+footer{background:var(--deep);color:rgba(255,255,255,.5);font-size:.85rem;padding:32px 0 40px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* mobile dock */
+.dock{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .wd>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.split.in .wd>span{transform:none}
+
+/* rooms enquire chip */
+.room[data-open]{cursor:pointer}
+.room .enq{position:absolute;top:18px;left:22px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--gold);color:var(--deep);opacity:0;transform:translateY(-6px);transition:.4s var(--ease)}
+.room:hover .enq,.room:focus-visible .enq{opacity:1;transform:none}
+.room:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* dialogs */
+dialog.modal{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink)}
+dialog.modal::backdrop{background:rgba(20,5,2,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.modal[open]{display:grid;place-items:center}
+.panel{position:relative;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);border-radius:var(--r);padding:clamp(24px,4vw,40px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.panel h3{font-size:clamp(1.8rem,4vw,2.4rem);padding-right:44px}
+.panel h3 em{color:var(--red-2)}
+.panel .lead{color:var(--muted);margin:8px 0 22px;font-size:.95rem}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--cream);display:grid;place-items:center;transition:background .3s,transform .4s var(--ease)}
+.x:hover{background:#efe3cf;transform:rotate(90deg)}
+.x svg{width:18px;height:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;margin-bottom:14px;min-width:0}
+.fld>label{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:1rem;width:100%;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid #e3d5c1;background:#fff;color:var(--ink);transition:border-color .25s,box-shadow .25s;appearance:none;-webkit-appearance:none}
+.fld select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2377675c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;padding-right:38px}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--red-2);box-shadow:0 0 0 4px rgba(155,42,28,.12)}
+.fld input:user-invalid,.fld select:user-invalid{border-color:#c0392b}
+.fld .err{font-size:.8rem;color:#b4231a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid #e3d5c1;font-size:.88rem;font-weight:500;color:var(--ink);transition:.25s}
+.chips input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(217,164,65,.6)}
+.panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
+.panel .actions .btn{flex:1;justify-content:center;min-width:180px}
+.panel .small{font-size:.82rem;color:var(--muted);margin-top:14px}
+.panel .small a{color:var(--red-2);font-weight:600}
+.done{text-align:center;padding:10px 0}
+.done h3{padding-right:0}
+.tick{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--deep);animation:pop .6s var(--ease)}
+.tick svg{width:34px;height:34px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.summary{margin:18px 0;padding:16px 18px;border-radius:var(--r-sm);background:var(--cream);text-align:left;font-size:.95rem;display:grid;gap:6px}
+.summary b{font-weight:600}
+.demo-note{font-size:.8rem;color:var(--muted);background:#fbf0d9;border-radius:10px;padding:10px 12px;margin-top:6px}
+
+/* lightbox */
+.rows img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(15,4,2,.92);display:none;place-items:center;padding:24px}
+.lb.open{display:grid;animation:fadein .3s}
+@keyframes fadein{from{opacity:0}}
+.lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:var(--r-sm);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x{position:fixed;top:18px;right:18px;background:rgba(255,255,255,.12);color:#fff}
+.lb .nav-b{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.lb .prev{left:16px}.lb .next{right:16px}
+@keyframes up{from{transform:translateY(100%)}}
+@media (max-width:700px){
+  dialog.modal[open]{place-items:end center}
+  .panel{width:100%;border-radius:var(--r) var(--r) 0 0;max-height:92dvh;animation:up .5s var(--ease);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .grid2{gap:10px}
+  .room .enq{opacity:1;transform:none}
+}
+
+@media (max-width:1000px){
+  .links,.nav .cta{display:none}
+  .burger{display:block}
+  .hero-top{grid-template-columns:1fr}
+  .hero-side{max-width:520px}
+  .menu-grid{grid-template-columns:1fr}
+  .menu-photo{display:none}
+  .team{grid-template-columns:1fr}
+  .visit-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .hero{padding-top:118px}
+  .hero-media{min-height:300px;margin-top:44px}
+  .badge{width:104px;height:104px;top:-52px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:24px 12px 24px 0;border-bottom:1px solid var(--line)}
+  .bento{grid-template-columns:1fr;grid-template-rows:none}
+  .tile:first-child{grid-row:auto;min-height:380px}
+  .arrow{opacity:1;transform:none;width:44px;height:44px}
+  .info .r{grid-template-columns:1fr;gap:4px}
+  .h-sticky{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .h-sticky::-webkit-scrollbar{display:none}
+  .room{scroll-snap-align:center}
+  .progress{display:none}
+  .dock{display:flex;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;padding:8px;border-radius:999px;background:rgba(42,9,5,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 40px -12px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);transform:translateY(160%);transition:transform .6s var(--ease)}
+  .dock.show{transform:none}
+  .dock a{flex:1;height:48px;border-radius:999px;display:grid;place-items:center;font-weight:600;font-size:.92rem;color:#fff}
+  .dock a.primary{background:var(--gold);color:var(--deep)}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv,.fade,.split .wd>span,.hero h1 .ln>span{opacity:1 !important;transform:none !important}
+  .hero-img{clip-path:none !important}.hero-img img{transform:none !important}
+  .statement .w{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#" class="brand" aria-label="China Restaurant, home">
+    <span class="mark" aria-hidden="true">川</span>
+    <span><b>China Restaurant</b><small>Gaborone CBD</small></span>
+  </a>
+  <div class="links">
+    <a href="#dishes">Dishes</a>
+    <a href="#menu">Menu</a>
+    <a href="#spaces">Rooms &amp; Events</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <a href="tel:+2673957254" data-open="book" class="btn btn-gold cta mag">Book a table <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+</nav>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div>
+    <a class="big" href="#dishes">Dishes</a>
+    <a class="big" href="#menu">Menu</a>
+    <a class="big" href="#spaces">Rooms &amp; Events</a>
+    <a class="big" href="#visit">Visit us</a>
+  </div>
+  <div class="foot"><span>iTowers South, 1st Floor<br>Gaborone CBD</span><a href="tel:+2673957254" data-open="book" class="btn btn-gold">Book a table</a></div>
+</div>
+
+<main>
+<header class="hero" id="hero">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap hero-top">
+    <h1><span class="ln"><span>Sichuan fire,</span></span><span class="ln"><span><em>Shanghai soul.</em></span></span></h1>
+    <div class="hero-side fade">
+      <p>Authentic Chinese cooking at iTowers, Gaborone CBD, for over 25 years.</p>
+      <div class="cta-row">
+        <a href="tel:+2673957254" data-open="book" class="btn btn-gold mag">Reserve <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a href="#menu" class="btn btn-line">View menu</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-media">
+    <a href="tel:+2673957254" data-open="book" class="badge" aria-label="Book a table">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-size="8.6" font-family="Inter" font-weight="600" letter-spacing="2.2" fill="#2a0905"><textPath href="#c">BOOK A TABLE · 395 7254 · 川味中国 ·</textPath></text></svg>
+      <span class="ctr" aria-hidden="true">川</span>
+    </a>
+    <div class="hero-img"><div class="par" data-speed="0.12"><img src="assets/room-lilies.webp" alt="The main dining room at China Restaurant, with red tablecloths and lilies" width="540" height="540" fetchpriority="high"></div></div>
+    <div class="chip"><span class="dot" id="dot"></span><span id="status">Open daily · 10:30–14:30 · 17:30–22:30</span></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
+  <span>Hot Pot</span><span>Sichuan</span><span>Dumplings</span><span>Shanghai</span><span>Karaoke</span><span>Cocktails</span><span>Dry Pot</span><span>Private Rooms</span>
+</div></div>
+
+<section class="statement" id="about">
+  <div class="wrap">
+    <span class="label rv"><i></i>Our story</span>
+    <p class="big" id="statement" style="margin-top:28px">Our Chinese chefs cook the *real* flavours of Sichuan and Shanghai. Fiery, fragrant and made to be *shared.*</p>
+    <div class="stats">
+      <div class="stat rv"><b><span data-count="25">25</span><sup>+</sup></b><span>Years in Botswana</span></div>
+      <div class="stat rv d1"><b><span data-count="220">220</span></b><span>Seats</span></div>
+      <div class="stat rv d2"><b><span data-count="7">7</span></b><span>Private &amp; karaoke rooms</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dishes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="label rv"><i></i>From the kitchen</span><h2 class="h2 split">Plates worth <em>crossing town for</em></h2></div>
+      <p class="sub rv">The dishes our regulars come back for.</p>
+    </div>
+    <div class="bento">
+      <a href="#menu" data-tab="Cold dishes" class="tile rv"><img src="assets/food-noodles.webp" alt="Sichuan cold noodles topped with chilli oil and peanuts" loading="lazy"><span class="pill hot">Spicy · Cold dish</span><div class="cap"><div><h3>Sichuan Cold Noodles</h3><p>Springy noodles in house chilli oil with sesame and crushed peanuts.</p></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#menu" data-tab="Mains" class="tile rv d1"><img src="assets/food-skewers.webp" alt="Grilled mutton skewers on lettuce" loading="lazy"><span class="pill">Mutton</span><div class="cap"><div><h3>Mutton Barbeque</h3><p>Flame-grilled, cumin-spiced skewers.</p></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#menu" data-tab="Cold dishes" class="tile rv d2"><img src="assets/food-cabbage.webp" alt="Steamed Chinese cabbage with dried shrimp" loading="lazy"><span class="pill">Seafood</span><div class="cap"><div><h3>Cabbage &amp; Dry Shrimp</h3><p>Steamed tender, finished with garlic.</p></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap menu-grid">
+    <div>
+      <span class="label rv"><i></i>Specials</span>
+      <h2 class="h2 split">Today's <em>specials</em></h2>
+      <div class="seg" role="tablist" aria-label="Menu categories" id="seg"><span class="ind" id="ind"></span></div>
+      <div class="items" id="items" role="tabpanel" aria-live="polite"></div>
+      <p class="sub" style="font-size:.95rem">Plus hot pot, grilled fish, dry pots and cocktails on the full menu.</p>
+    </div>
+    <div class="menu-photo rv d1" id="mphoto">
+      <img src="assets/food-noodles.webp" alt="" data-k="Cold dishes" class="on" loading="lazy">
+      <img src="assets/team-lotus.webp" alt="" data-k="Starters" loading="lazy">
+      <img src="assets/food-skewers.webp" alt="" data-k="Mains" loading="lazy">
+      <img src="assets/room-table.webp" alt="" data-k="Snacks & dessert" loading="lazy">
+      <div class="cap"><span>Want the full menu?</span><a href="tel:+2673957254">Call 395 7254 →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="spaces on-dark" id="spaces">
+  <div class="wrap head-row">
+    <div><span class="label rv"><i></i>Rooms &amp; events</span><h2 class="h2 split">A room for <em>every occasion</em></h2></div>
+    <p class="sub rv">Weddings, birthdays and business events for up to 220 guests.</p>
+  </div>
+  <div class="h-outer" id="hOuter">
+    <div class="h-sticky" id="hSticky">
+      <div class="h-track" id="hTrack">
+        <div class="room intro"><h3>Host it here.</h3><div><p>Tell us the date and the headcount. We'll set the room and the menu.</p><a href="tel:+2673957254" data-open="event" class="btn btn-dark" style="margin-top:20px">Plan an event <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
+        <div class="room" role="button" tabindex="0" data-open="event" data-type="Private dinner" aria-label="Enquire about Main hall"><img src="assets/room-dining.webp" alt="Main dining hall with red chairs" loading="lazy"><span class="n">01</span><span class="enq">Enquire →</span><div class="cap"><h3>Main hall</h3><p>Chinese-style interiors and round tables made for sharing.</p></div></div>
+        <div class="room" role="button" tabindex="0" data-open="event" data-type="Karaoke night" aria-label="Enquire about Karaoke rooms"><img src="assets/room-karaoke.webp" alt="Guest singing in a karaoke room" loading="lazy"><span class="n">02</span><span class="enq">Enquire →</span><div class="cap"><h3>Karaoke rooms</h3><p>Private rooms, booked by the evening.</p></div></div>
+        <div class="room" role="button" tabindex="0" data-open="event" data-type="Cocktail evening" aria-label="Enquire about Cocktail bar"><img src="assets/team-bar.webp" alt="Bar staff behind the cocktail bar" loading="lazy"><span class="n">03</span><span class="enq">Enquire →</span><div class="cap"><h3>Cocktail bar</h3><p>Cocktails, wines and Chinese spirits.</p></div></div>
+        <div class="room" role="button" tabindex="0" data-open="event" data-type="Conference / meeting" aria-label="Enquire about Conference hall"><img src="assets/room-conference.webp" alt="Conference hall set for a meeting" loading="lazy"><span class="n">04</span><span class="enq">Enquire →</span><div class="cap"><h3>Conference hall</h3><p>Meeting rooms, plus table &amp; chair rental.</p></div></div>
+        <div class="room" role="button" tabindex="0" data-open="event" data-type="Birthday / celebration" aria-label="Enquire about Celebrations"><img src="assets/event-pageant.webp" alt="Pageant winner celebrating at the restaurant" loading="lazy"><span class="n">05</span><span class="enq">Enquire →</span><div class="cap"><h3>Celebrations</h3><p>Birthdays, showers and parties.</p></div></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="moments" id="moments" style="padding-bottom:clamp(88px,12vw,160px)">
+  <div class="wrap"><span class="label rv"><i></i>Moments</span><h2 class="h2 split">Celebrated <em>here</em></h2></div>
+  <div class="rows" id="rows">
+    <div class="row" data-dup><img src="assets/event-panda.webp" alt="" loading="lazy"><img src="assets/event-bridal.webp" alt="" loading="lazy"><img src="assets/team-class.webp" alt="" loading="lazy"><img src="assets/event-show.webp" alt="" loading="lazy"><img src="assets/room-table.webp" alt="" loading="lazy"></div>
+    <div class="row rev" data-dup><img src="assets/event-guests.webp" alt="" loading="lazy"><img src="assets/team-duo.webp" alt="" loading="lazy"><img src="assets/event-pageant.webp" alt="" loading="lazy"><img src="assets/team-host.webp" alt="" loading="lazy"><img src="assets/room-lilies.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="team" style="padding-top:0">
+  <div class="wrap team">
+    <div class="stack rv">
+      <img class="a" src="assets/team-chefs.webp" alt="Head chef with the kitchen team" loading="lazy" data-speed="0.05">
+      <img class="b" src="assets/team-duo.webp" alt="Two waiters beside a blue-and-white porcelain vase" loading="lazy" data-speed="-0.08">
+    </div>
+    <div>
+      <span class="label rv"><i></i>Our people</span>
+      <h2 class="h2 split">Chinese chefs, <em>Gaborone hearts</em></h2>
+      <p class="sub rv">Chinese chefs in the kitchen, a warm local team out front.</p>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark" id="visit">
+  <div class="wrap">
+    <span class="label rv"><i></i>Visit us</span>
+    <h2 class="h2 split">First floor, <em>iTowers South</em></h2>
+    <div class="visit-grid">
+      <dl class="info rv">
+        <div class="r"><dt>Lunch</dt><dd>Mon – Sun · 10:30 – 14:30</dd></div>
+        <div class="r"><dt>Dinner</dt><dd>Mon – Sun · 17:30 – 22:30</dd></div>
+        <div class="r"><dt>Bookings</dt><dd><a href="tel:+2673957254">(+267) 395 7254</a></dd></div>
+        <div class="r"><dt>Address</dt><dd>Plot 54386, iTowers South, 1st Floor, Gaborone CBD</dd></div>
+        <div class="cta-row">
+          <a class="btn btn-gold mag" href="https://www.google.com/maps/search/?api=1&query=China+Restaurant+iTowers+Gaborone" target="_blank" rel="noopener">Directions <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="btn btn-line" href="tel:+2673957254">Call now</a>
+        </div>
+      </dl>
+      <div class="map rv d1"><iframe title="Map of iTowers, Gaborone CBD" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=iTowers+Gaborone+CBD&output=embed"></iframe></div>
+    </div>
+    <a href="tel:+2673957254" data-open="book" class="big-cta rv"><small>Hungry yet?</small>Book your <em>table.</em></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> China Restaurant · Gaborone</span></div></footer>
+
+<div class="dock" id="dock"><a href="tel:+2673957254" data-open="book" class="primary">Book a table</a><a href="tel:+2673957254">Call</a><a href="https://www.google.com/maps/search/?api=1&query=China+Restaurant+iTowers+Gaborone" target="_blank" rel="noopener">Directions</a></div>
+
+<dialog class="modal" id="dlg-book" aria-labelledby="book-h">
+  <div class="panel">
+    <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form id="f-book" novalidate>
+      <h3 id="book-h">Book a <em>table</em></h3>
+      <p class="lead">Lunch 10:30–14:30 · Dinner 17:30–22:30 · Every day</p>
+      <div class="grid2">
+        <div class="fld"><label for="b-date">Date</label><input type="date" id="b-date" name="date" required></div>
+        <div class="fld"><label for="b-time">Time</label><select id="b-time" name="time" required></select></div>
+      </div>
+      <div class="fld"><label>Guests</label>
+        <div class="chips" id="b-guests">
+          <label><input type="radio" name="guests" value="1"><span>1</span></label>
+          <label><input type="radio" name="guests" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="guests" value="3"><span>3</span></label>
+          <label><input type="radio" name="guests" value="4"><span>4</span></label>
+          <label><input type="radio" name="guests" value="5–6"><span>5–6</span></label>
+          <label><input type="radio" name="guests" value="7–10"><span>7–10</span></label>
+          <label><input type="radio" name="guests" value="11 or more"><span>11+</span></label>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name" required minlength="2" placeholder="Your name"></div>
+        <div class="fld"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9 ()\-]{7,}" placeholder="71 234 567"></div>
+      </div>
+      <div class="fld"><label for="b-notes">Notes (optional)</label><input id="b-notes" name="notes" placeholder="Birthday, high chair, window table…"></div>
+      <div class="actions"><button type="submit" class="btn btn-dark">Request booking <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+      <p class="small">Prefer to talk? Call <a href="tel:+2673957254">(+267) 395 7254</a></p>
+    </form>
+    <div class="done" hidden></div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="dlg-event" aria-labelledby="event-h">
+  <div class="panel">
+    <button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <form id="f-event" novalidate>
+      <h3 id="event-h">Plan an <em>event</em></h3>
+      <p class="lead">Tell us what you have in mind and we'll come back with a room and menu.</p>
+      <div class="fld"><label>Type of event</label>
+        <div class="chips" id="e-type">
+          <label><input type="radio" name="type" value="Birthday / celebration"><span>Birthday</span></label>
+          <label><input type="radio" name="type" value="Wedding / bridal"><span>Wedding</span></label>
+          <label><input type="radio" name="type" value="Conference / meeting"><span>Conference</span></label>
+          <label><input type="radio" name="type" value="Karaoke night"><span>Karaoke</span></label>
+          <label><input type="radio" name="type" value="Private dinner"><span>Private dinner</span></label>
+          <label><input type="radio" name="type" value="Cocktail evening"><span>Cocktails</span></label>
+          <label><input type="radio" name="type" value="Other"><span>Other</span></label>
+        </div>
+        <span class="err" id="e-type-err" aria-live="polite"></span>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="e-date">Date</label><input type="date" id="e-date" name="date" required></div>
+        <div class="fld"><label for="e-guests">Guests</label><input type="number" id="e-guests" name="guests" min="5" max="220" required placeholder="e.g. 40" inputmode="numeric"></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="e-name">Name</label><input id="e-name" name="name" autocomplete="name" required minlength="2" placeholder="Your name"></div>
+        <div class="fld"><label for="e-phone">Phone</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[+0-9 ()\-]{7,}" placeholder="71 234 567"></div>
+      </div>
+      <div class="fld"><label for="e-notes">Details (optional)</label><textarea id="e-notes" name="notes" placeholder="Time, budget, set menu, projector, decor…"></textarea></div>
+      <div class="actions"><button type="submit" class="btn btn-dark">Send enquiry <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+      <p class="small">Or call our events line: <a href="tel:+2673957254">(+267) 395 7254</a></p>
+    </form>
+    <div class="done" hidden></div>
+  </div>
+</dialog>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer" aria-modal="true">
+  <button class="x" id="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="nav-b prev" id="lb-p" aria-label="Previous photo">‹</button>
+  <img id="lb-img" alt="">
+  <button class="nav-b next" id="lb-n" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+
+/* split headings into words */
+$$('.split').forEach(el=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='wd';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}
+    else walk(c)})};
+  walk(el);
+  el.querySelectorAll('.wd>span').forEach((s,i)=>s.style.transitionDelay=i*55+'ms');
+});
+
+/* statement words */
+const st=$('#statement');
+st.innerHTML=st.textContent.split(/\s+/).map(w=>{const a=/^\*.*\*[.,]?$/.test(w);return `<span class="w${a?' acc':''}">${w.replace(/\*/g,'')}</span>`}).join(' ');
+const words=$$('#statement .w');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.split').forEach(el=>io.observe(el));
+
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);if(reduce)return;
+  const el=e.target,n=+el.dataset.count,t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/1800);el.textContent=Math.round(n*(1-Math.pow(1-p,4)));if(p<1)requestAnimationFrame(f)};el.textContent=0;requestAnimationFrame(f)}),{threshold:.8});
+$$('[data-count]').forEach(el=>co.observe(el));
+
+/* nav, dock, scroll-linked effects */
+const nav=$('#nav'),dock=$('#dock'),hOuter=$('#hOuter'),hSticky=$('#hSticky'),hTrack=$('#hTrack'),prog=$('#prog');
+const par=$$('[data-speed]');let lastY=scrollY,ticking=false,horiz=false;
+const setupH=()=>{
+  horiz=!reduce&&innerWidth>700;
+  hOuter.classList.toggle('is-h',horiz);
+  if(!horiz){hOuter.style.height='';hSticky.style.cssText='';hTrack.style.transform='';return}
+  const dist=hTrack.scrollWidth-innerWidth;
+  hOuter.style.height=(innerHeight+dist)+'px';
+  hSticky.style.cssText='position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center';
+};
+const frame=()=>{
+  ticking=false;const y=scrollY,vh=innerHeight;
+  nav.classList.toggle('solid',y>30);
+  nav.classList.toggle('hide',y>lastY&&y>vh*.8&&!document.body.classList.contains('menu-open'));
+  lastY=y;dock.classList.toggle('show',y>vh*.5);
+  if(reduce)return;
+  par.forEach(el=>{const r=el.getBoundingClientRect();const c=r.top+r.height/2-vh/2;el.style.transform=`translate3d(0,${c*+el.dataset.speed}px,0)`});
+  const sr=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.85-sr.top)/(sr.height+vh*.35)));
+  const k=Math.floor(p*words.length*1.05);words.forEach((w,i)=>w.classList.toggle('lit',i<k));
+  if(horiz){const r=hOuter.getBoundingClientRect();const dist=hTrack.scrollWidth-innerWidth;const q=Math.min(1,Math.max(0,-r.top/(r.height-vh)));hTrack.style.transform=`translate3d(${-q*dist}px,0,0)`;prog.style.transform=`scaleX(${q})`}
+};
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{setupH();onScroll()});
+addEventListener('load',()=>{setupH();onScroll()});
+setupH();frame();
+if(reduce)words.forEach(w=>w.classList.add('lit'));
+
+/* hero spotlight + magnetic buttons */
+if(fine&&!reduce){
+  const hero=$('#hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transition='transform .6s var(--ease),color .4s';b.style.transform='';setTimeout(()=>b.style.transition='',600)})});
+}
+
+/* mobile sheet */
+const bg=$('#burger'),sheet=$('#sheet');
+const setM=o=>{document.body.classList.toggle('menu-open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');sheet.setAttribute('aria-hidden',!o);document.documentElement.style.overflow=o?'hidden':'';if(o)nav.classList.remove('hide')};
+bg.onclick=()=>setM(!document.body.classList.contains('menu-open'));
+$$('#sheet a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+addEventListener('keydown',e=>e.key==='Escape'&&setM(false));
+
+/* open now (Botswana, UTC+2) */
+const now=new Date(Date.now()+(new Date().getTimezoneOffset()+120)*6e4),m=now.getHours()*60+now.getMinutes();
+const open=(m>=630&&m<870)||(m>=1050&&m<1350);
+$('#dot').classList.toggle('open',open);
+$('#status').textContent=open?'Open now · Kitchen is cooking':(m<630||m>=1350?'Closed · Opens 10:30 for lunch':'Closed · Dinner from 17:30');
+
+/* menu tabs */
+const menu={
+ 'Cold dishes':[['Fresh seasonal vegetables','With ginger sauce','P48'],['Ox tongue, heart & stomach','Tossed in chilli oil','P68'],['Deep fried peanuts','Crunchy bar snack','P48']],
+ 'Starters':[['Prawn crackers','','P38'],['Hot & sour soup','Big / small','P88 / P28']],
+ 'Mains':[['Beef with onion','Wok-fried','P78'],['Seafood noodles','In a rich soup','P88'],['Chips','','P38']],
+ 'Snacks & dessert':[['Steamed dumplings','Pork or veg · 6 pieces','P48'],['Fried purple yam balls','6 pieces','P58']]
+};
+const seg=$('#seg'),ind=$('#ind'),items=$('#items'),photos=$$('#mphoto img');
+const moveInd=b=>{ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`};
+const show=(k,b)=>{
+  seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));moveInd(b);
+  items.innerHTML=menu[k].map(([n,d,p],i)=>`<div class="item" style="animation-delay:${i*70}ms"><h4>${n}</h4><span class="pr">${p}</span>${d?`<p>${d}</p>`:''}</div>`).join('');
+  photos.forEach(img=>img.classList.toggle('on',img.dataset.k===k));
+};
+Object.keys(menu).forEach((k,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=k;b.onclick=()=>show(k,b);seg.append(b);if(!i)requestAnimationFrame(()=>show(k,b))});
+addEventListener('resize',()=>{const b=seg.querySelector('[aria-selected=true]');b&&moveInd(b)});
+document.fonts&&document.fonts.ready.then(()=>{const b=seg.querySelector('[aria-selected=true]');b&&moveInd(b)});
+
+/* duplicate marquees for seamless loop */
+$('#ticker').innerHTML+=$('#ticker').innerHTML;
+$$('[data-dup]').forEach(r=>r.innerHTML+=r.innerHTML);
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- booking & event forms ----------
+   Where requests go. Leave both empty for the demo (shows a confirmation only).
+   Live: set whatsapp to the restaurant's number, e.g. '26771234567', and/or an email. */
+const CONTACT={whatsapp:'',email:''};
+const pad=n=>String(n).padStart(2,'0');
+const bwNow=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+120)*6e4);
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nice=v=>new Date(v+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const SLOTS=[];for(let m=630;m<=840;m+=30)SLOTS.push(m);for(let m=1050;m<=1320;m+=30)SLOTS.push(m);
+const lbl=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bDate=$('#b-date'),bTime=$('#b-time'),eDate=$('#e-date');
+const fillTimes=()=>{
+  const n=bwNow(),today=bDate.value===iso(n),cur=n.getHours()*60+n.getMinutes()+30,prev=bTime.value;
+  const ok=SLOTS.filter(m=>!today||m>=cur);
+  bTime.innerHTML=ok.length?'<option value="" disabled selected>Choose a time</option>'+
+    [['Lunch',ok.filter(m=>m<900)],['Dinner',ok.filter(m=>m>=900)]].filter(g=>g[1].length).map(([g,a])=>`<optgroup label="${g}">${a.map(m=>`<option>${lbl(m)}</option>`).join('')}</optgroup>`).join('')
+    :'<option value="" disabled selected>No times left today</option>';
+  if(ok.map(lbl).includes(prev))bTime.value=prev;
+};
+const initDates=()=>{
+  const n=bwNow(),max=new Date(n);max.setDate(max.getDate()+90);
+  [bDate,eDate].forEach(i=>{i.min=iso(n);i.max=iso(max)});
+  const d=new Date(n);if(n.getHours()*60+n.getMinutes()>1290)d.setDate(d.getDate()+1);
+  if(!bDate.value||bDate.value<bDate.min)bDate.value=iso(d);
+  fillTimes();
+};
+bDate.addEventListener('change',fillTimes);
+
+const dlgs={book:$('#dlg-book'),event:$('#dlg-event')};
+const openDlg=(k,opts={})=>{
+  const d=dlgs[k];const f=d.querySelector('form'),done=d.querySelector('.done');
+  f.hidden=false;done.hidden=true;initDates();
+  if(opts.type){const r=d.querySelector(`input[name=type][value="${opts.type}"]`);if(r){r.checked=true;$('#e-type-err').textContent=''}}
+  if(document.body.classList.contains('menu-open'))setM(false);
+  d.showModal();
+};
+$$('[data-open]').forEach(el=>{
+  const go=e=>{e.preventDefault();openDlg(el.dataset.open,{type:el.dataset.type})};
+  el.addEventListener('click',go);
+  if(el.getAttribute('role')==='button')el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')go(e)});
+});
+Object.values(dlgs).forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+
+const send=(text,subject)=>{
+  if(CONTACT.whatsapp){window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`,'_blank','noopener');return 'WhatsApp'}
+  if(CONTACT.email){location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;return 'email'}
+  return null;
+};
+const showDone=(d,title,rows,via)=>{
+  const f=d.querySelector('form'),done=d.querySelector('.done');
+  done.innerHTML=`<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h3>${esc(title)}</h3><p class="lead" style="margin-bottom:0">We'll call you shortly to confirm.</p>
+    <div class="summary">${rows.map(([k,v])=>`<div><b>${k}:</b> ${esc(v)}</div>`).join('')}</div>
+    ${via?'':'<p class="demo-note">Demo version: on the live site this request goes straight to the restaurant by WhatsApp or email.</p>'}
+    <div class="actions" style="margin-top:16px"><button class="btn btn-dark" data-close>Done</button><a class="btn btn-ghost-dark" href="tel:+2673957254">Call to confirm</a></div>`;
+  f.hidden=true;done.hidden=false;done.querySelector('[data-close]').focus();f.reset();
+};
+const check=f=>{if(f.checkValidity())return true;f.reportValidity();return false};
+$('#f-book').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;if(!check(f))return;
+  const v=Object.fromEntries(new FormData(f));
+  const rows=[['Name',v.name],['Date',nice(v.date)],['Time',v.time],['Guests',v.guests],['Phone',v.phone]];if(v.notes)rows.push(['Notes',v.notes]);
+  const text='Table booking request\n'+rows.map(r=>r.join(': ')).join('\n');
+  showDone(dlgs.book,`See you on ${nice(v.date)}, ${v.name.trim().split(' ')[0]}!`,rows,send(text,`Table booking – ${nice(v.date)} ${v.time}`));
+});
+$('#f-event').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  const err=$('#e-type-err');
+  if(!f.querySelector('input[name=type]:checked')){err.textContent='Please choose a type of event';f.querySelector('input[name=type]').focus();return}
+  if(!check(f))return;
+  const v=Object.fromEntries(new FormData(f));
+  const rows=[['Event',v.type],['Name',v.name],['Date',nice(v.date)],['Guests',v.guests],['Phone',v.phone]];if(v.notes)rows.push(['Details',v.notes]);
+  const text='Event enquiry\n'+rows.map(r=>r.join(': ')).join('\n');
+  showDone(dlgs.event,`Thanks, ${v.name.trim().split(' ')[0]}! Enquiry sent.`,rows,send(text,`Event enquiry – ${v.type}, ${nice(v.date)}`));
+});
+$('#e-type').addEventListener('change',()=>$('#e-type-err').textContent='');
+
+/* dish tiles open the matching menu tab */
+$$('[data-tab]').forEach(t=>t.addEventListener('click',()=>{const b=[...seg.querySelectorAll('button')].find(x=>x.textContent===t.dataset.tab);b&&show(t.dataset.tab,b)}));
+
+/* photo lightbox */
+const lb=$('#lb'),lbImg=$('#lb-img');let pics=[],pi=0;
+const lbShow=i=>{pi=(i+pics.length)%pics.length;lbImg.src=pics[pi]};
+const lbClose=()=>{lb.classList.remove('open');document.documentElement.style.overflow=''};
+$('#rows').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;
+  pics=[...new Set($$('#rows img').map(i=>i.getAttribute('src')))];lbShow(pics.indexOf(im.getAttribute('src')));lb.classList.add('open');document.documentElement.style.overflow='hidden';$('#lb-x').focus()});
+$('#lb-x').onclick=lbClose;$('#lb-p').onclick=()=>lbShow(pi-1);$('#lb-n').onclick=()=>lbShow(pi+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(pi-1);if(e.key==='ArrowRight')lbShow(pi+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(pi+(d<0?1:-1))});
+})();
+</script>
+</body>
+</html>
